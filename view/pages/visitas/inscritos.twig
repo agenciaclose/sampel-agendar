@@ -60,6 +60,9 @@
 									<div>{{ lista.presenca == 'Sim' ? '<i class="fa-solid fa-shield-check fa-lg text-warning"></i>' : '<i class="fa-solid fa-shield fa-lg text-dark"></i>' }}</div>
 									<div class="ms-2 row">
 										{{ lista.nome }}
+										{% if lista.cpf %}
+										<div class="fw-normal text-nowrap">CPF/RG: {{ lista.cpf|DocumentoIdentidade }}</div>
+										{% endif %}
 										<div class="d-block d-sm-none p-0">
 											<div class="col-md-6 col-sm-12">
 												{% if lista.cidade != '' %}<div>{{ lista.cidade }}, {{ lista.estado }}</div>{% endif %}
