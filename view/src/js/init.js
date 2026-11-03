@@ -17,6 +17,8 @@ import DataTable from 'datatables.net-dt';
 let table = new DataTable('#tabela_dinamica',  {
     dom: '<"top"fi>rt<"bottom"lp><"clear">',
     ordering: false,
+    pageLength: 50,
+    lengthMenu: [[50, 100, 500, -1], [50, 100, 500, 'Todos']],
     language: {
         "emptyTable": "Nenhum registro encontrado",
         "info": "Total de _TOTAL_ registros",

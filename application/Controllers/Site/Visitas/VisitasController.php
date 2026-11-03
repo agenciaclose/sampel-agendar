@@ -137,13 +137,6 @@ class VisitasController extends Controller
     {
         $this->setParams($params);
 
-        if (empty($_SESSION['sampel_user_id'])) {
-            http_response_code(403);
-            header('Content-Type: text/plain; charset=utf-8');
-            echo 'Acesso negado.';
-            return;
-        }
-
         $visitasModel = new Visitas();
         $visitaRows = $visitasModel->listarVisitaID($params['id'])->getResult();
         if (empty($visitaRows)) {
@@ -157,14 +150,21 @@ class VisitasController extends Controller
         $lista = $visitasModel->listarVisitasUser($params['id'], $visita['id_empresa'])->getResult();
 
         $rows = [];
-        $rows[] = ['Nome completo', 'CPF/RG', 'Empresa', 'Cidade', 'Estado'];
+        $rows[] = ['Nome completo', 'CPF/RG', 'Empresa', 'Setor', 'Cidade', 'Estado', 'Data inscrição'];
         foreach ($lista as $inscricao) {
+            $dataInscricao = '';
+            if (!empty($inscricao['data'])) {
+                $ts = strtotime($inscricao['data']);
+                $dataInscricao = $ts ? date('d/m/Y H:i', $ts) : (string) $inscricao['data'];
+            }
             $rows[] = [
                 $inscricao['nome'] ?? '',
                 $this->formatCpfParaExportacao($inscricao['cpf'] ?? ''),
                 $inscricao['empresa'] ?? '',
+                $inscricao['setor'] ?? '',
                 $inscricao['cidade'] ?? '',
                 $inscricao['estado'] ?? '',
+                $dataInscricao,
             ];
         }
 
