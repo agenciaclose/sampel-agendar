@@ -44,6 +44,7 @@
 		            <tr>
 						<th class="d-none">#</th>
 						<th class="no-mobile">Nome</th>
+						<th class="no-mobile">CPF/RG</th>
 						<th class="no-mobile">Empresa</th>
 						<th class="no-mobile">Setor</th>
 						<th class="no-mobile">Endereço</th>
@@ -60,11 +61,9 @@
 									<div>{{ lista.presenca == 'Sim' ? '<i class="fa-solid fa-shield-check fa-lg text-warning"></i>' : '<i class="fa-solid fa-shield fa-lg text-dark"></i>' }}</div>
 									<div class="ms-2 row">
 										{{ lista.nome }}
-										{% if lista.cpf %}
-										<div class="fw-normal text-nowrap">CPF/RG: {{ lista.cpf|DocumentoIdentidade }}</div>
-										{% endif %}
 										<div class="d-block d-sm-none p-0">
 											<div class="col-md-6 col-sm-12">
+												{% if lista.cpf %}<div>CPF/RG: {{ lista.cpf|DocumentoIdentidade }}</div>{% endif %}
 												{% if lista.cidade != '' %}<div>{{ lista.cidade }}, {{ lista.estado }}</div>{% endif %}
 												<div>{{ lista.empresa }}</div>
 											</div>
@@ -72,6 +71,7 @@
 									</div>
 								</span>
 							</td>
+							<td class="ps-0 no-mobile text-nowrap">{{ lista.cpf ? lista.cpf|DocumentoIdentidade : '' }}</td>
 							<td class="ps-0 no-mobile text-uppercase ps-3">{{ lista.empresa }}</td>
 							<td class="ps-0 no-mobile">{{ lista.setor }}</td>
 							<td class="ps-0 text-nowrap no-mobile">{{ lista.cidade }}, {{ lista.estado }}</td>
