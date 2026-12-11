@@ -211,17 +211,19 @@
 								<a href="{{ DOMAIN }}/visita/inscricao/{{ lista.visita_id }}/{{ lista.id }}?action=success" target="_blank" class="badge bg-warning text-black"><i class="fa-regular fa-arrow-up-right-from-square"></i> VER INSCRIÇÃO</a>
 								<div class="text-nowarp">{{ lista.data|date("d/m/Y H:i") }}</div>
 							</td>
-							<td class="no-mobile">
-								<a href="javascript:void(0)" data-remote="{{ DOMAIN }}/visita/inscricao/editar/{{ lista.visita_id }}/{{ lista.id }}" data-bs-remote="modal" data-bs-toggle="modal" data-bs-target="#editarInscricao" class="badge bg-warning text-black">
-									<i class="fa-regular fa-pen-to-square fs-6"></i>
-									<div class="mt-1">EDITAR</div>
-								</a>
-								{% if _session.sampel_user_id == visita.id_empresa or _session.sampel_user_id == 1 or _session.sampel_user_id == 4 %}
-								<a href="javascript:void(0)" class="badge bg-danger text-black ms-2 btn-excluir-inscricao" data-id="{{ lista.id }}" data-visita="{{ lista.visita_id }}">
-									<i class="fa-regular fa-trash-can fs-6"></i>
-									<div class="mt-1">EXCLUIR</div>
-								</a>
-								{% endif %}
+							<td class="no-mobile text-nowrap">
+								<div class="d-inline-flex align-items-start gap-2">
+									<a href="javascript:void(0)" data-remote="{{ DOMAIN }}/visita/inscricao/editar/{{ lista.visita_id }}/{{ lista.id }}" data-bs-remote="modal" data-bs-toggle="modal" data-bs-target="#editarInscricao" class="badge bg-warning text-black">
+										<i class="fa-regular fa-pen-to-square fs-6"></i>
+										<div class="mt-1">EDITAR</div>
+									</a>
+									{% if _session.sampel_user_id == visita.id_empresa or _session.sampel_user_id == 1 or _session.sampel_user_id == 4 %}
+									<a href="javascript:void(0)" class="badge bg-danger text-black btn-excluir-inscricao" data-id="{{ lista.id }}" data-visita="{{ lista.visita_id }}">
+										<i class="fa-regular fa-trash-can fs-6"></i>
+										<div class="mt-1">EXCLUIR</div>
+									</a>
+									{% endif %}
+								</div>
 							</td>
 						</tr>
 					{% endfor %}

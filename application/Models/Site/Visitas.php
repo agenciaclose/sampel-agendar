@@ -235,9 +235,21 @@ class Visitas extends Model
         return $read;
     }
 
+    /**
+     * Visitas liberadas da regra de retorno (12 meses) e demais bloqueios de cadastro prévio.
+     * 62 = 4º Sampel Vintage - Visita a Fábrica, Encontro de Carros
+     */
+    public static function isSemRestricaoRetorno($idVisita): bool
+    {
+        return in_array((int) $idVisita, [62], true);
+    }
+
     public function checkCadastro($params)
     {
         $read = new Read();
+        if (self::isSemRestricaoRetorno($params['id_visita'] ?? 0)) {
+            return $read;
+        }
         $cpf = $this->clearCPF($params['cpf']);
         $read->FullRead("SELECT * FROM visitas_inscricoes WHERE presenca = 'Sim' AND id_visita = :id_visita AND (cpf = :cpf OR email = :email OR telefone = :telefone)", "cpf={$cpf}&email={$params['email']}&telefone={$params['telefone']}&id_visita={$params['id_visita']}");
         return $read;
@@ -259,6 +271,11 @@ class Visitas extends Model
     public function checkCadastroCampo($params){
        
         $read = new Read();
+
+        // Evento sem bloqueio por participação anterior (ex.: Sampel Vintage)
+        if (self::isSemRestricaoRetorno($params['id_visita'] ?? 0)) {
+            return $read;
+        }
         
         $porevento = "";
         if($params['campo'] == 'cpf'){

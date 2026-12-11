@@ -297,9 +297,9 @@ class VisitasController extends Controller
 
             }else{
 
-                // Verifica se há link_inscricao sem restrição
-                $temLinkSemRestricao = false;
-                if(!empty($params['link_inscricao'])){
+                // Verifica se há link_inscricao sem restrição ou visita liberada (ex.: Vintage)
+                $temLinkSemRestricao = Visitas::isSemRestricaoRetorno($params['id_visita'] ?? 0);
+                if(!$temLinkSemRestricao && !empty($params['link_inscricao'])){
                     $visita = new Visitas();
                     $link_codigo = $visita->getLinkInscricao($params['id_visita'], $params['link_inscricao']);
                     if($link_codigo->getResult()){
@@ -310,7 +310,7 @@ class VisitasController extends Controller
                     }
                 }
 
-                // Se não tem link sem restrição, verifica se já existe cadastro
+                // Se não tem link/visita sem restrição, verifica se já existe cadastro
                 if($temLinkSemRestricao || !$this->checkCadastro($params)){
                     $cadastro = new Visitas();
                     $cadastro = $cadastro->inscricaoCadastro($params);
